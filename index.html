@@ -82,6 +82,12 @@ details.sl[open] summary::after{transform:rotate(225deg) translateY(-2px)}
 .alt .c,#top .dc{background:var(--bg)}
 .dcs{display:grid;gap:clamp(16px,2.2vw,26px)}
 @media(min-width:860px){.dc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.dc .ph img{height:100%;max-height:760px}}
+.hd h3{flex:1}
+.stg{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--soft);font-size:14px;font-weight:600;cursor:pointer}
+.stg i{position:relative;width:36px;height:20px;border-radius:10px;background:var(--line);transition:background .15s}
+.stg i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.stg[aria-checked=true]{color:var(--ink)}.stg[aria-checked=true] i{background:var(--up)}.stg[aria-checked=true] i::after{transform:translateX(16px)}
+article:not(.st) .s,article.st .t0,article:not(.st) .t1{display:none}
 .dc .hd h3 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .empty{color:var(--soft);margin:0}
 .agree{margin-top:24px}.agree:empty{display:none}
@@ -171,13 +177,14 @@ for(const l of D.looks)for(const r of [...l.rows,...(l.store?.rows||[])]){addP(r
 for(const c of D.cards)if(!P[c.k])P[c.k]={name:c.name,url:c.url,price:c.price,pthumb:c.thumb,role:'Console'};
 const pname=k=>P[k]?.look?`Look ${P[k].look.n}`:(P[k]?.name||'');
 
-const rowsHtml=rows=>rows.map(r=>`<tr><td class="t">${sp('i',r.thumb,40,40)}</td><td><span class="r">${e(r.role)}</span>${lnk(r.url,r.name)}${r.brand?` <span class="b">${e(r.brand)}</span>`:''} <span class="pr">${r.price?money(r.price):''}</span></td><td class="v">${vbtn(r.k,r.name,1)}</td></tr>${r.opts.map(o=>`<tr class="o"><td class="t">${o.thumb>=0?sp('i',o.thumb,30,30):''}</td><td><span class="b">or</span> ${lnk(o.url,o.name)} <span class="pr">${o.price?money(o.price):''}</span></td><td class="v">${vbtn(o.k,o.name,1)}</td></tr>`).join('')}`).join('');
-const buy=l=>`<table class="buy"><tbody>${rowsHtml(l.rows)}${l.store?.rows?.length?`<tr><th colspan="3">Keys and leash</th></tr>${rowsHtml(l.store.rows)}`:''}</tbody></table>`;
-const total=l=>l.total+(l.store?.total||0);
-const pic=l=>`<button class="ph" data-full="${e(l.sfull||l.full)}" aria-label="Look ${l.n} full size"><img loading="lazy" src="${e(l.simg||l.img)}" alt="Look ${l.n}, ${e(l.name)}"></button>`;
+const rowsHtml=(rows,s)=>rows.map(r=>`<tr${s?' class="s"':''}><td class="t">${sp('i',r.thumb,40,40)}</td><td><span class="r">${e(r.role)}</span>${lnk(r.url,r.name)}${r.brand?` <span class="b">${e(r.brand)}</span>`:''} <span class="pr">${r.price?money(r.price):''}</span></td><td class="v">${vbtn(r.k,r.name,1)}</td></tr>${r.opts.map(o=>`<tr class="o${s?' s':''}"><td class="t">${o.thumb>=0?sp('i',o.thumb,30,30):''}</td><td><span class="b">or</span> ${lnk(o.url,o.name)} <span class="pr">${o.price?money(o.price):''}</span></td><td class="v">${vbtn(o.k,o.name,1)}</td></tr>`).join('')}`).join('');
+const buy=l=>`<table class="buy"><tbody>${rowsHtml(l.rows)}${l.store?.rows?.length?`<tr class="s"><th colspan="3">Storage</th></tr>${rowsHtml(l.store.rows,1)}`:''}</tbody></table>`;
+const tot=l=>`<span class="tot"><span class="t0">${money(l.total)}</span>${l.simg?`<span class="t1">${money(l.total+l.store.total)}</span>`:''} <small>all in</small></span>`;
+const stg=l=>l.simg?`<button class="stg" type="button" role="switch" aria-checked="false" data-k="${e(l.k)}">Storage<i></i></button>`:'';
+const pic=l=>`<button class="ph" data-full="${e(l.full)}" data-a="${e(l.full)}" data-b="${e(l.sfull||l.full)}" aria-label="Look ${l.n} full size"><img loading="lazy" src="${e(l.img)}" data-a="${e(l.img)}" data-b="${e(l.simg||l.img)}" alt="Look ${l.n}, ${e(l.name)}"></button>`;
 const look=l=>`<article class="lk" id="l-${e(l.id)}" data-k="${e(l.k)}">${pic(l)}
- <div class="cb"><div class="hd"><span class="no">${l.n}</span><h3>${e(l.name)}</h3></div>
-  <div class="ft"><span class="tot">${money(total(l))} <small>all in</small></span>${vbtn(l.k,'look '+l.n)}</div>
+ <div class="cb"><div class="hd"><span class="no">${l.n}</span><h3>${e(l.name)}</h3>${stg(l)}</div>
+  <div class="ft">${tot(l)}${vbtn(l.k,'look '+l.n)}</div>
   <details class="sl"><summary>Shopping list</summary>${buy(l)}</details></div></article>`;
 const ln=Object.fromEntries(D.looks.map(l=>[l.n,l.id]));
 const card=c=>`<article class="c" id="c-${e(c.id)}" data-k="${e(c.k)}" data-g="${e(c.group)}">
@@ -210,13 +217,18 @@ save();
 const count=k=>{let u=0,d=0;for(const b of Object.values(B)){if(b.v[k]===1)u++;else if(b.v[k]===-1)d++}return{u,d}};
 const phones=()=>Object.values(B).filter(b=>Object.keys(b.v).length).length;
 let topSig=null;
+const ST=new Set();
+function setSt(k,on){if(on)ST.add(k);else ST.delete(k);
+ for(const a of document.querySelectorAll(`article[data-k="${k}"]`)){if(!a.querySelector('.stg'))continue;a.classList.toggle('st',!!on);a.querySelector('.stg').setAttribute('aria-checked',!!on);
+  const ph=a.querySelector('.ph'),im=ph.querySelector('img'),w=on?'b':'a';ph.dataset.full=ph.dataset[w];im.src=im.dataset[w]}}
 function renderTop(){
  const r=D.looks.map(l=>({l,...count(l.k)})).filter(x=>x.u>x.d).sort((a,b)=>(b.u-b.d)-(a.u-a.d)||b.u-a.u||a.l.n-b.l.n).slice(0,3);
  const sig=r.map(x=>x.l.k).join()+phones();if(sig===topSig)return;topSig=sig;
  $('tg').innerHTML=r.length?r.map((x,i)=>{const l=x.l;return `<article class="dc" data-k="${e(l.k)}">${pic(l)}<div class="cb">
-  <div class="hd"><span class="no rk">${i+1}</span><h3>${e(l.name)}<small>Look ${l.n}</small></h3></div>
-  <div class="ft"><span class="tot">${money(total(l))} <small>all in</small></span>${vbtn(l.k,'look '+l.n)}</div>
+  <div class="hd"><span class="no rk">${i+1}</span><h3>${e(l.name)}<small>Look ${l.n}</small></h3>${stg(l)}</div>
+  <div class="ft">${tot(l)}${vbtn(l.k,'look '+l.n)}</div>
   <details class="sl"${i===0?' open':''}><summary>Shopping list</summary>${buy(l)}</details></div></article>`}).join(''):'<p class="empty">Vote below.</p>';
+ for(const k of ST)setSt(k,1);
  const need=phones()>1?2:1,seen=[];
  for(const [k,p] of Object.entries(P)){if(p.look)continue;const c=count(k);if(c.u>=need&&!c.d)seen.push({p,u:c.u})}
  seen.sort((a,b)=>b.u-a.u);
@@ -258,6 +270,7 @@ $('send').addEventListener('click',async()=>{
 });
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('.vt button');if(b){vote(b.dataset.k,Number(b.dataset.v));return}
+ const s=ev.target.closest('.stg');if(s){const y=s.getBoundingClientRect().top;setSt(s.dataset.k,!ST.has(s.dataset.k));const d=s.getBoundingClientRect().top-y;if(d)window.scrollBy({top:d,behavior:'instant'});return}
  const p=ev.target.closest('.ph');if(p){$('dlgI').src=p.dataset.full;$('dlgI').alt=p.querySelector('img').alt;$('dlg').showModal();return}
  const i=ev.target.closest('#idx button');if(i){el[i.dataset.k].scrollIntoView({block:'start'});return}
 });
