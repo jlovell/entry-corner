@@ -205,6 +205,8 @@ if(!me){me=Math.random().toString(36).slice(2,8);localStorage.setItem('ec3-me',J
 const old=get('ec2-b',null);if(old){const om=get('ec2-me','');for(const [n,b] of Object.entries(old)){const id=n===om?me:n;if(!B[id]||B[id].t<b.t)B[id]={t:b.t,v:b.v}}localStorage.removeItem('ec2-b')}
 if(!B[me])B[me]={t:0,v:{}};
 const save=()=>localStorage.setItem('ec3-b',JSON.stringify(B));
+/* another tab may have saved since this one loaded: take any newer ballots before changing or showing anything */
+const fresh=()=>{for(const [id,b] of Object.entries(get('ec3-b',{})))if(!B[id]||B[id].t<b.t)B[id]=b;if(!B[me])B[me]={t:0,v:{}}};
 const merge=a=>{let n=0;for(const [id,t,u,d] of a){if(id===me||(B[id]&&B[id].t>=t*1000))continue;const v={};for(const k of (u||'').split(','))if(k)v[k]=1;for(const k of (d||'').split(','))if(k)v[k]=-1;B[id]={t:t*1000,v};n++}return n};
 const link=()=>{const a=Object.entries(B).filter(([,b])=>Object.keys(b.v).length).map(([id,b])=>{const k=Object.keys(b.v);return[id,Math.round(b.t/1000),k.filter(x=>b.v[x]>0).join(','),k.filter(x=>b.v[x]<0).join(',')]});
  return location.origin+location.pathname+'#v='+btoa(JSON.stringify(a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -217,8 +219,8 @@ save();
 const count=k=>{let u=0,d=0;for(const b of Object.values(B)){if(b.v[k]===1)u++;else if(b.v[k]===-1)d++}return{u,d}};
 const phones=()=>Object.values(B).filter(b=>Object.keys(b.v).length).length;
 let topSig=null;
-const ST=new Set();
-function setSt(k,on){if(on)ST.add(k);else ST.delete(k);
+const ST=new Set(get('ec3-st',[]));
+function setSt(k,on){if(on)ST.add(k);else ST.delete(k);localStorage.setItem('ec3-st',JSON.stringify([...ST]));
  for(const a of document.querySelectorAll(`article[data-k="${k}"]`)){if(!a.querySelector('.stg'))continue;a.classList.toggle('st',!!on);a.querySelector('.stg').setAttribute('aria-checked',!!on);
   const ph=a.querySelector('.ph'),im=ph.querySelector('img'),w=on?'b':'a';ph.dataset.full=ph.dataset[w];im.src=im.dataset[w]}}
 function renderTop(){
@@ -259,7 +261,7 @@ let tTimer;
 function toast(t,label,fn){$('tt').textContent=t;$('tu').textContent=label||'';$('tu').onclick=fn?()=>{fn();hide()}:null;$('toast').classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(hide,fn?6000:3500)}
 const hide=()=>$('toast').classList.remove('on');
 function vote(k,v){
- const b=B[me],nv=b.v[k]===v?0:v;
+ fresh();const b=B[me],nv=b.v[k]===v?0:v;
  if(nv)b.v[k]=nv;else delete b.v[k];b.t=Date.now();save();update();
  if(nv===-1&&el[k])toast(pname(k)+' moved to Passed','Undo',()=>vote(k,-1));
 }
@@ -284,6 +286,10 @@ const links=[...$('nav').querySelectorAll('a')];
 const spy=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===x.target.id)},{rootMargin:'-45% 0px -50% 0px'});
 for(const s of ['top','looks','consoles','passed'])spy.observe($(s));
 update();
+for(const k of ST)setSt(k,1);
+const back=()=>{fresh();topSig=null;update()};
+addEventListener('storage',back);addEventListener('pageshow',ev=>{if(ev.persisted)back()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)back()});
 if(added)toast('Votes added');
 }
 </script>
