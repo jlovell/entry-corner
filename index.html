@@ -2,28 +2,22 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Entry corner: pick three</title>
+<title>Entry corner study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15100c);--ink:light-dark(#1d1915,#efe9e2);--soft:light-dark(#6b625a,#b3a99f);--line:light-dark(#e6e0d9,#2f2721);--card:light-dark(#faf8f5,#1d1712);--wal:#2a1a11;--walk:#f3ece4;--acc:light-dark(#3f63a0,#8fb0e6);--up:light-dark(#2f7a4b,#7fd0a0);--dn:light-dark(#a3441a,#f0a46a);--upb:light-dark(#e6f2ea,#1d3326);--dnb:light-dark(#f8e9e0,#3a2417)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15100c);--ink:light-dark(#1d1915,#efe9e2);--soft:light-dark(#6b625a,#b3a99f);--line:light-dark(#e6e0d9,#2f2721);--card:light-dark(#faf8f5,#1d1712);--wal:#2a1a11;--walk:#f3ece4;--acc:light-dark(#3f63a0,#8fb0e6);--up:light-dark(#2f7a4b,#7fd0a0);--dn:light-dark(#a3441a,#f0a46a)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth;overflow-anchor:none}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-body.bar{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:80px}
 img{max-width:100%;display:block}
 a{color:var(--acc)}
-button,input{font:inherit;color:inherit}
+button{font:inherit;color:inherit}
 .band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--wal);color:var(--walk)}
 header.band{padding-block:clamp(18px,3vw,32px)}
-h1{font-weight:300;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px}
-header p{margin:0;color:#d9cfc4;max-width:64ch}
-.who{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;color:#d9cfc4}
-.who button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #6d5a4b;background:transparent;color:var(--walk);cursor:pointer}
-.who b{color:var(--walk);font-weight:600}
-#vn:empty{display:none}
+h1{font-weight:300;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
 .nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:0;padding-top:env(safe-area-inset-top,0px)}
 .nav .wrap{display:flex;gap:2px}
 .nav a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;text-decoration:none;color:var(--soft);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap;font-size:15px}
@@ -34,11 +28,10 @@ header p{margin:0;color:#d9cfc4;max-width:64ch}
 h2{font-weight:600;font-size:clamp(26px,3.2vw,34px);line-height:1.1;margin:0}
 .sh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px}
 .sh h2{margin-right:auto}
-.sub{margin:-8px 0 16px;color:var(--soft);max-width:70ch}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button,.tg{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
 .seg button[aria-pressed=true],.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .idx{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 20px;padding-bottom:2px}
 .idx::-webkit-scrollbar{display:none}
 .idx button{flex:none;position:relative;width:64px;padding:0;border:0;background:none;cursor:pointer;border-radius:6px;overflow:hidden}
@@ -50,66 +43,54 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .lk.up,.c.up{border-color:var(--up);box-shadow:0 0 0 1px var(--up)}
 .ph{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}
 .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.sw{display:flex;gap:6px;padding:10px 14px 0}
-.sw button{flex:1;min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
-.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .hd{display:flex;align-items:center;gap:10px}
 .no{flex:none;min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.rk{background:var(--up);color:#fff}
 h3{font-size:19px;font-weight:600;line-height:1.2;margin:0}
 .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
-.tot{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.tot{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .tot small{font-size:14px;font-weight:400;color:var(--soft)}
-.tot .s{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .vt{display:flex;gap:6px;flex:none}
-.vt button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--soft);padding:0}
-.vt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vt button{min-width:44px;height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--soft);font-weight:600;font-variant-numeric:tabular-nums}
+.vt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vt span:empty{display:none}
 .vt button[data-v="1"][aria-pressed=true]{background:var(--up);border-color:var(--up);color:#fff}
 .vt button[data-v="-1"][aria-pressed=true]{background:var(--dn);border-color:var(--dn);color:#fff}
-.vt.sm button{width:40px;height:40px}.vt.sm svg{width:17px;height:17px}
-.tl{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13px;line-height:1.3}
-.tl:empty{display:none}
-.tl i{font-style:normal;padding:2px 8px;border-radius:10px}
-.tl .u{background:var(--upb);color:var(--up)}.tl .d{background:var(--dnb);color:var(--dn)}
-.st{margin:0;font-size:15px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
-.st b{font-weight:600}
+.vt.sm button{min-width:40px;height:40px;padding:0 10px;font-size:14px}.vt.sm svg{width:17px;height:17px}
 details.sl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--acc);font-weight:600;list-style:none}
 details.sl summary::-webkit-details-marker{display:none}
 details.sl summary::after{content:"";width:8px;height:8px;margin-left:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translateY(-2px)}
 details.sl[open] summary::after{transform:rotate(225deg) translateY(-2px)}
-.hint{margin:0 0 4px;font-size:13px;color:var(--soft)}
 .buy{width:100%;border-collapse:collapse;font-size:15px}
 .buy td{padding:7px 6px 7px 0;border-top:1px solid var(--line);vertical-align:middle}
 .buy th{text-align:left;font-size:13px;font-weight:600;color:var(--soft);padding:12px 0 4px;text-transform:uppercase;letter-spacing:.04em}
 .sp{display:block;flex:none;background-repeat:no-repeat;background-color:#fff;border-radius:4px}
 .ph0{display:block;width:40px;height:40px;border-radius:4px;background:var(--line)}
 .buy td.t{width:46px}.buy td.t .sp{border:1px solid var(--line);box-sizing:content-box}
-.buy td.v{width:86px;padding-right:0}
+.buy td.v{width:1%;padding-right:0}
 .buy .r{display:block;color:var(--soft);font-size:13px}
-.buy .b{color:var(--soft);font-size:13px}
-.buy .pr{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;white-space:nowrap}
-.buy .tl{margin-top:3px}
+.buy .b,.buy .pr{color:var(--soft);font-size:13px}
+.buy .pr{font-variant-numeric:tabular-nums;white-space:nowrap}
 .buy tr.o td{border-top:0;padding-top:0;font-size:14px}.buy tr.o td.t .sp{margin-left:10px}
 .hd2{display:flex;gap:10px;align-items:flex-start}
 .hd2 .sp{border:1px solid var(--line);box-sizing:content-box}
 .hd2 h3{font-size:17px}.hd2 h3 a{color:inherit;text-decoration:none}
 .br,.in{margin:2px 0 0;color:var(--soft);font-size:14px}
 .mt{margin:0;font-size:15px}.mt b{font-size:18px}.mt s{color:var(--soft)}
-.alt{background:var(--card)}
-.alt .c{background:var(--bg)}
-#top{background:var(--card)}
-#top .dc{background:var(--bg)}
+.alt,#top{background:var(--card)}
+.alt .c,#top .dc{background:var(--bg)}
 .dcs{display:grid;gap:clamp(16px,2.2vw,26px)}
 @media(min-width:860px){.dc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.dc .ph img{height:100%;max-height:760px}}
-.rk{flex:none;min-width:40px;height:40px;border-radius:20px;background:var(--up);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
-.dc h3{font-size:22px}.dc h3 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
-.empty{color:var(--soft);margin:0;max-width:62ch}
-.agree{margin-top:28px}
+.dc .hd h3 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.empty{color:var(--soft);margin:0}
+.agree{margin-top:24px}.agree:empty{display:none}
 .agree h3{margin-bottom:10px}
 .pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
 .pc{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .pc .sp{border:1px solid var(--line);box-sizing:content-box}
-.pc p{margin:0;font-size:14px;line-height:1.3}.pc .r{color:var(--soft);font-size:13px;display:block}
+.pc p{margin:0;font-size:14px;line-height:1.3;flex:1}.pc .r{color:var(--soft);font-size:13px;display:block}
+.pc b{color:var(--up);white-space:nowrap}
 #passed summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:48px}
 #passed summary::-webkit-details-marker{display:none}
 #passed summary::after{content:"Show";margin-left:auto;font-size:15px;color:var(--acc);font-weight:600}
@@ -117,39 +98,21 @@ details.sl[open] summary::after{transform:rotate(225deg) translateY(-2px)}
 #passed .grid{margin-top:16px}
 #pe{color:var(--soft);margin:12px 0 0}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-footer p{margin:0 0 6px;max-width:70ch}
-#dlg{border:0;padding:0;background:#000;max-width:100vw;max-height:100dvh;width:auto}
-#dlg img{max-height:94dvh;max-width:96vw;width:auto}
+footer p{margin:0;max-width:70ch}
+dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100dvh;width:auto}
+dialog img{max-height:94dvh;max-width:96vw;width:auto}
 dialog::backdrop{background:#000d}
-#dlg .x{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;color:#000;font-size:24px;cursor:pointer}
-#who{border:0;border-radius:14px;padding:22px;background:var(--bg);color:var(--ink);width:min(420px,92vw)}
-#who h2{font-size:24px;margin-bottom:6px}
-#who p{margin:0 0 14px;color:var(--soft)}
-#who label{display:block;font-weight:600;margin-bottom:6px}
-#who input{width:100%;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--soft);background:var(--card);font-size:17px}
-#whoK{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#whoK:empty{display:none}
-#whoK button,.act button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-.act{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-.act .pri,.sb .pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-.sb{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .2s}
-.sb.on{transform:none}
-.sb .wrap{display:flex;align-items:center;gap:12px}
-.sb p{margin:0 auto 0 0;font-size:15px;line-height:1.3}.sb p span{display:block;color:var(--soft);font-size:13px}
-.sb button{min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--ink);cursor:pointer;flex:none}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;pointer-events:none;z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:24px;transition:transform .2s,opacity .2s;max-width:calc(100vw - 32px);min-height:52px}
-.toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+dialog .x{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;color:#000;font-size:24px;cursor:pointer}
+#send{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:15;min-height:52px;padding:0 22px;border-radius:26px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;box-shadow:0 4px 16px #0004}
+.toast{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateY(150%);z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:24px;transition:transform .2s;max-width:calc(100vw - 32px);min-height:52px}
+.toast.on{transform:none}
 .toast button{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
 .toast button:empty{display:none}
 #lg.liked .lk:not(.up),#idx.liked button:not(.up){display:none}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.sb{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style></head><body>
-<header class="band"><div class="wrap">
- <h1>Entry corner: pick three</h1>
- <p>Vote on whole looks and on single pieces. Your votes save on this phone. Tap <b>Send votes</b> to text them to the others; opening someone’s link adds their votes here.</p>
- <div class="who"><span id="whoL"></span><button id="whoB" type="button">Choose your name</button></div>
- <p id="vn" role="status"></p>
-</div></header>
+<header class="band"><div class="wrap"><h1>Entry corner study</h1></div></header>
 <nav class="nav band" id="nav" aria-label="Sections"><div class="wrap">
  <a href="#top" data-s="top" aria-current="true">Top 3</a>
  <a href="#looks" data-s="looks">Looks <b id="nL"></b></a>
@@ -159,14 +122,12 @@ dialog::backdrop{background:#000d}
 
 <section class="band" id="top"><div class="wrap">
  <div class="sh"><h2>Top three</h2></div>
- <p class="sub" id="tw"></p>
  <div class="dcs" id="tg"></div>
  <div class="agree" id="ag"></div>
 </div></section>
 
 <section class="band" id="looks"><div class="wrap">
  <div class="sh"><h2>Looks</h2><div class="seg" id="lf"><button data-v="all" aria-pressed="true">All</button><button id="lf-liked" data-v="liked" aria-pressed="false">Liked</button></div></div>
- <p class="sub">Every look is real furniture in a photo of our hall. Thumbs on a card vote for the whole look; open the shopping list to vote on single pieces.</p>
  <div class="idx" id="idx" aria-label="Jump to a look"></div>
  <div class="grid" id="lg"></div>
 </div></section>
@@ -175,28 +136,19 @@ dialog::backdrop{background:#000d}
  <div class="sh"><h2>Consoles</h2>
   <div class="seg" id="cf"><button data-g="all" aria-pressed="true">All</button><button data-g="open" aria-pressed="false">Open</button><button data-g="drawers" aria-pressed="false">Drawers</button><button data-g="doors" aria-pressed="false">Doors</button></div>
   <button class="tg" id="cs" aria-pressed="false">Lowest price first</button></div>
- <p class="sub">Each console alone in the same spot. A vote here is the same as a vote on that console in any look.</p>
  <div class="grid" id="cg"></div>
 </div></section>
 
 <section class="band" id="passed"><div class="wrap">
  <details id="pd"><summary><h2>Passed</h2></summary>
-  <p id="pe">Looks and consoles you give a thumbs down move here.</p>
+  <p id="pe">Nothing here yet.</p>
   <div class="grid" id="pg"></div>
  </details>
 </div></section>
 
-<footer class="band"><div class="wrap"><p>AI renders of real products in a photo of our hall. Prices checked 12 Dec 2026.</p><p>Votes are kept on each phone and shared by link; nothing is stored on a server.</p></div></footer>
-
-<div class="sb" id="sb"><div class="wrap"><p id="sbT"></p><button class="pri" id="send" type="button">Send votes</button></div></div>
-<dialog id="dlg"><button class="x" id="dlgX" aria-label="Close">×</button><img id="dlgI" alt=""></dialog>
-<dialog id="who" aria-labelledby="whoT"><form method="dialog" id="whoF">
- <h2 id="whoT">Who’s voting?</h2>
- <p>Your name goes with your votes, so we can see where we agree.</p>
- <div id="whoK"></div>
- <label for="whoN">Your name</label><input id="whoN" maxlength="24" autocomplete="given-name" autocapitalize="words" enterkeyhint="done">
- <div class="act"><button value="cancel" type="button" id="whoC">Cancel</button><button value="ok" class="pri" id="whoOk">Start voting</button></div>
-</form></dialog>
+<footer class="band"><div class="wrap"><p>AI renders of real products. Prices checked 12 Dec 2026.</p></div></footer>
+<button id="send" type="button" hidden>Send my votes</button>
+<dialog id="dlg"><button class="x" aria-label="Close">×</button><img id="dlgI" alt=""></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="tt"></span><button id="tu" type="button"></button></div>
 
 <script>
@@ -209,137 +161,103 @@ const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path 
 const DN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
 const sp=(k,i,w,h)=>{const s=D.sp[k];if(i<0||!s)return '<i class="ph0"></i>';return `<i class="sp" style="width:${w}px;height:${h}px;background-image:url(${e(s.url)});background-size:${s.cols*w}px auto;background-position:-${(i%s.cols)*w}px -${Math.floor(i/s.cols)*h}px"></i>`};
 const lnk=(u,t)=>u&&/^https:\/\//.test(u)?`<a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a>`:e(t);
-const vbtn=(k,label,sm)=>`<span class="vt${sm?' sm':''}"><button data-k="${e(k)}" data-v="1" aria-pressed="false" aria-label="Thumbs up: ${e(label)}">${UP}</button><button data-k="${e(k)}" data-v="-1" aria-pressed="false" aria-label="Thumbs down: ${e(label)}">${DN}</button></span>`;
-const tl=k=>`<span class="tl" data-t="${e(k)}"></span>`;
+const vbtn=(k,label,sm)=>`<span class="vt${sm?' sm':''}"><button data-k="${e(k)}" data-v="1" aria-pressed="false" aria-label="Thumbs up: ${e(label)}">${UP}<span></span></button><button data-k="${e(k)}" data-v="-1" aria-pressed="false" aria-label="Thumbs down: ${e(label)}">${DN}<span></span></button></span>`;
 
 /* every votable thing, by key */
-const P={};
-const LK={};for(const l of D.looks){LK[l.k]=l;P[l.k]={look:l}}
-const addP=(r,role)=>{if(!P[r.k])P[r.k]={name:r.name,brand:r.brand,url:r.url,price:r.price,thumb:r.thumb,role:role||r.role}};
-for(const l of D.looks){for(const r of l.rows){addP(r);for(const o of r.opts)addP(o,r.role)}for(const r of (l.store?.rows||[])){addP(r);for(const o of r.opts)addP(o,r.role)}}
-for(const c of D.cards)if(!P[c.k])P[c.k]={name:c.name,brand:c.brand,url:c.url,price:c.price,thumb:-1,pthumb:c.thumb,role:'Console'};
-const pname=k=>P[k]?.look?`Look ${P[k].look.n}`:(P[k]?.name||'that piece');
+const P={},LK={};
+for(const l of D.looks){LK[l.k]=l;P[l.k]={look:l}}
+const addP=(r,role)=>{if(!P[r.k])P[r.k]={name:r.name,url:r.url,price:r.price,thumb:r.thumb,role:role||r.role}};
+for(const l of D.looks)for(const r of [...l.rows,...(l.store?.rows||[])]){addP(r);for(const o of r.opts)addP(o,r.role)}
+for(const c of D.cards)if(!P[c.k])P[c.k]={name:c.name,url:c.url,price:c.price,pthumb:c.thumb,role:'Console'};
+const pname=k=>P[k]?.look?`Look ${P[k].look.n}`:(P[k]?.name||'');
 
-const rowsHtml=rows=>rows.map(r=>`<tr><td class="t">${sp('i',r.thumb,40,40)}</td><td><span class="r">${e(r.role)}</span>${lnk(r.url,r.name)}${r.brand?` <span class="b">${e(r.brand)}</span>`:''} <span class="pr">${r.price?money(r.price):''}</span>${tl(r.k)}</td><td class="v">${vbtn(r.k,r.name,1)}</td></tr>${r.opts.map(o=>`<tr class="o"><td class="t">${o.thumb>=0?sp('i',o.thumb,30,30):''}</td><td><span class="b">or</span> ${lnk(o.url,o.name)} <span class="pr">${o.price?money(o.price):''}</span>${tl(o.k)}</td><td class="v">${vbtn(o.k,o.name,1)}</td></tr>`).join('')}`).join('');
+const rowsHtml=rows=>rows.map(r=>`<tr><td class="t">${sp('i',r.thumb,40,40)}</td><td><span class="r">${e(r.role)}</span>${lnk(r.url,r.name)}${r.brand?` <span class="b">${e(r.brand)}</span>`:''} <span class="pr">${r.price?money(r.price):''}</span></td><td class="v">${vbtn(r.k,r.name,1)}</td></tr>${r.opts.map(o=>`<tr class="o"><td class="t">${o.thumb>=0?sp('i',o.thumb,30,30):''}</td><td><span class="b">or</span> ${lnk(o.url,o.name)} <span class="pr">${o.price?money(o.price):''}</span></td><td class="v">${vbtn(o.k,o.name,1)}</td></tr>`).join('')}`).join('');
 const buy=l=>`<table class="buy"><tbody>${rowsHtml(l.rows)}${l.store?.rows?.length?`<tr><th colspan="3">Keys and leash</th></tr>${rowsHtml(l.store.rows)}`:''}</tbody></table>`;
-const totals=l=>`<span class="tot">${money(l.total)} <small>all in</small>${l.store?.total?`<span class="s">+ ${money(l.store.total)} for keys and leash</span>`:''}</span>`;
-const swap=(l,first)=>l.simg?`<div class="sw" role="group" aria-label="Which picture"><button data-sw="0" aria-pressed="${first===0}">Styled</button><button data-sw="1" aria-pressed="${first===1}">Keys and leash</button></div>`:'';
-const pic=(l,s)=>{const i=s&&l.simg?l.simg:l.img,f=s&&l.simg?l.sfull:l.full;return `<button class="ph" data-full="${e(f)}" aria-label="Look ${l.n} full size"><img loading="lazy" src="${e(i)}" data-a="${e(l.img)}|${e(l.full)}" data-b="${e(l.simg||'')}|${e(l.sfull||'')}" alt="Look ${l.n}, ${e(l.name)}, in the corner under the stair"></button>`};
-const look=l=>`<article class="lk" id="l-${e(l.id)}" data-k="${e(l.k)}">
- ${pic(l,0)}${swap(l,0)}
- <div class="cb"><div class="hd"><span class="no">${l.n}</span><h3>${e(l.name)}</h3></div>${tl(l.k)}
-  ${l.store?.note?`<p class="st"><b>Keys and leash:</b> ${e(l.store.note)}</p>`:''}
-  <div class="ft">${totals(l)}${vbtn(l.k,'look '+l.n)}</div>
-  <details class="sl"><summary>Shopping list</summary><p class="hint">Thumbs on a line vote for just that piece.</p>${buy(l)}</details></div></article>`;
+const total=l=>l.total+(l.store?.total||0);
+const pic=l=>`<button class="ph" data-full="${e(l.sfull||l.full)}" aria-label="Look ${l.n} full size"><img loading="lazy" src="${e(l.simg||l.img)}" alt="Look ${l.n}, ${e(l.name)}"></button>`;
+const look=l=>`<article class="lk" id="l-${e(l.id)}" data-k="${e(l.k)}">${pic(l)}
+ <div class="cb"><div class="hd"><span class="no">${l.n}</span><h3>${e(l.name)}</h3></div>
+  <div class="ft"><span class="tot">${money(total(l))} <small>all in</small></span>${vbtn(l.k,'look '+l.n)}</div>
+  <details class="sl"><summary>Shopping list</summary>${buy(l)}</details></div></article>`;
 const ln=Object.fromEntries(D.looks.map(l=>[l.n,l.id]));
 const card=c=>`<article class="c" id="c-${e(c.id)}" data-k="${e(c.k)}" data-g="${e(c.group)}">
- <button class="ph" data-full="${e(c.full)}" aria-label="${e(c.name)} full size"><img loading="lazy" src="${e(c.img)}" alt="${e(c.name)} alone under the stair"></button>
+ <button class="ph" data-full="${e(c.full)}" aria-label="${e(c.name)} full size"><img loading="lazy" src="${e(c.img)}" alt="${e(c.name)}"></button>
  <div class="cb"><div class="hd2">${sp('p',c.thumb,52,52)}<div><h3>${lnk(c.url,c.name)}</h3><p class="br">${e(c.brand)}${c.retailer&&c.retailer!==c.brand?' · '+e(c.retailer):''}</p></div></div>
-  <p class="mt"><b>${money(c.price)}</b>${c.reg&&c.reg>c.price?` <s>${money(c.reg)}</s>`:''} · ${e(c.w)} × ${e(c.d)} × ${e(c.h)} in${c.group!=='open'?' · '+e(c.group):''}</p>
-  ${c.looks.length?`<p class="in">In look ${c.looks.map(n=>`<a href="#l-${e(ln[n])}">${n}</a>`).join(', ')}</p>`:''}${tl(c.k)}
+  <p class="mt"><b>${money(c.price)}</b>${c.reg&&c.reg>c.price?` <s>${money(c.reg)}</s>`:''} · ${e(c.w)} × ${e(c.d)} × ${e(c.h)} in</p>
+  ${c.looks.length?`<p class="in">In look ${c.looks.map(n=>`<a href="#l-${e(ln[n])}">${n}</a>`).join(', ')}</p>`:''}
   <div class="ft"><span></span>${vbtn(c.k,c.name)}</div></div></article>`;
 $('lg').innerHTML=D.looks.map(look).join('');
 $('cg').innerHTML=D.cards.map(card).join('');
-$('idx').innerHTML=D.looks.map(l=>`<button data-id="${e(l.id)}" data-k="${e(l.k)}" aria-label="Look ${l.n}, ${e(l.name)}">${sp('t',l.t,64,80)}<span>${l.n}</span></button>`).join('');
+$('idx').innerHTML=D.looks.map(l=>`<button data-k="${e(l.k)}" aria-label="Look ${l.n}">${sp('t',l.t,64,80)}<span>${l.n}</span></button>`).join('');
 const el={};for(const n of document.querySelectorAll('.lk,.c'))el[n.dataset.k]=n;
 
-/* ballots: {nameKey:{n:name,t:ms,v:{key:1|-1}}}; this device keeps everyone's it has seen, newest per person wins */
-const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
-const nk=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
-const KEY=/^[a-z0-9]{2,8}$/;
-let B=LS.get('ec2-b',{});if(typeof B!=='object'||Array.isArray(B))B={};
-let me=LS.get('ec2-me','');
-const save=()=>{LS.set('ec2-b',B);LS.set('ec2-me',me)};
-function clean(n,t,v){n=String(n||'').trim().replace(/\s+/g,' ').slice(0,24);if(!n||typeof t!=='number')return null;const o={};for(const [k,x] of Object.entries(v||{}))if(KEY.test(k)&&(x===1||x===-1))o[k]=x;return{n,t,v:o}}
-function merge(list){const got=[];for(const b of list){const c=b&&clean(b.n,b.t,b.v);if(!c)continue;const id=nk(c.n),cur=B[id];if(!cur||c.t>cur.t){B[id]=c;if(id!==me)got.push(c.n)}}return got}
-const b64e=s=>{let x='';for(const c of new TextEncoder().encode(s))x+=String.fromCharCode(c);return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const b64d=s=>{const x=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(x,c=>c.charCodeAt(0)))};
-function enc(){const a=Object.values(B).filter(b=>Object.keys(b.v).length).map(b=>{const k=Object.keys(b.v);return[b.n,Math.round(b.t/1000),k.filter(x=>b.v[x]>0).join(','),k.filter(x=>b.v[x]<0).join(',')]});return b64e(JSON.stringify(a))}
-function dec(s){const a=JSON.parse(b64d(s));if(!Array.isArray(a))return[];return a.slice(0,30).filter(Array.isArray).map(([n,t,u,d])=>{const v={};for(const k of String(u||'').split(',').slice(0,400))if(k)v[k]=1;for(const k of String(d||'').split(',').slice(0,400))if(k)v[k]=-1;return{n,t:Number(t)*1000,v}})}
-let incoming=[];
-if(D.baked)merge(Object.values(D.baked));
-const h=location.hash.match(/[#&]v=([A-Za-z0-9_-]+)/);
-if(h){try{incoming=merge(dec(h[1]))}catch(_){}history.replaceState(null,'',location.pathname+location.search)}
+/* each phone keeps one ballot {t, v:{key:1|-1}} under a random id, plus any it was sent. Links carry them all. */
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}};
+let B=get('ec3-b',{}),me=get('ec3-me','');
+if(!me){me=Math.random().toString(36).slice(2,8);localStorage.setItem('ec3-me',JSON.stringify(me))}
+const old=get('ec2-b',null);if(old){const om=get('ec2-me','');for(const [n,b] of Object.entries(old)){const id=n===om?me:n;if(!B[id]||B[id].t<b.t)B[id]={t:b.t,v:b.v}}localStorage.removeItem('ec2-b')}
+if(!B[me])B[me]={t:0,v:{}};
+const save=()=>localStorage.setItem('ec3-b',JSON.stringify(B));
+const merge=a=>{let n=0;for(const [id,t,u,d] of a){if(id===me||(B[id]&&B[id].t>=t*1000))continue;const v={};for(const k of (u||'').split(','))if(k)v[k]=1;for(const k of (d||'').split(','))if(k)v[k]=-1;B[id]={t:t*1000,v};n++}return n};
+const link=()=>{const a=Object.entries(B).filter(([,b])=>Object.keys(b.v).length).map(([id,b])=>{const k=Object.keys(b.v);return[id,Math.round(b.t/1000),k.filter(x=>b.v[x]>0).join(','),k.filter(x=>b.v[x]<0).join(',')]});
+ return location.origin+location.pathname+'#v='+btoa(JSON.stringify(a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+if(D.baked)merge(D.baked);
+let added=0;
+const h=location.hash.match(/v=([\w-]+)/);
+if(h){try{added=merge(JSON.parse(atob(h[1].replace(/-/g,'+').replace(/_/g,'/'))))}catch(_){}history.replaceState(null,'',location.pathname)}
 save();
 
-function tally(k){const u=[],d=[];for(const b of Object.values(B)){const v=b.v[k];if(v===1)u.push(b.n);else if(v===-1)d.push(b.n)}return{u,d}}
-const voters=()=>Object.values(B).filter(b=>Object.keys(b.v).length).map(b=>b.n);
-const mine=k=>(B[me]?.v||{})[k]||0;
-const chips=t=>t.u.map(n=>`<i class="u">▲ ${e(n)}</i>`).join('')+t.d.map(n=>`<i class="d">▼ ${e(n)}</i>`).join('');
-
-function ranked(){return D.looks.map(l=>{const t=tally(l.k);return{l,t,s:t.u.length-t.d.length}}).filter(x=>x.t.u.length&&x.s>0).sort((a,b)=>b.s-a.s||b.t.u.length-a.t.u.length||a.l.n-b.l.n)}
+const count=k=>{let u=0,d=0;for(const b of Object.values(B)){if(b.v[k]===1)u++;else if(b.v[k]===-1)d++}return{u,d}};
+const phones=()=>Object.values(B).filter(b=>Object.keys(b.v).length).length;
 let topSig=null;
 function renderTop(){
- const vs=voters(),r=ranked(),top=r.slice(0,3);
- const sig=JSON.stringify([vs,top.map(x=>[x.l.k,x.t])]);
- if(sig===topSig)return;topSig=sig;
- $('tw').textContent=vs.length?`From the votes on this phone: ${vs.join(', ')}. Send yours and ask the others to send theirs, so everyone sees the same three.`:'';
- if(!top.length){$('tg').innerHTML=`<p class="empty">Nothing yet. Vote on the looks below and send your votes. The looks you agree on most move up here, with what each costs and where the keys and the leash go.</p>`;$('ag').innerHTML='';return}
- const tie=r[3]&&r[2]&&r[3].s===r[2].s&&r[3].t.u.length===r[2].t.u.length?r.slice(3).filter(x=>x.s===r[2].s&&x.t.u.length===r[2].t.u.length).map(x=>x.l.n):[];
- $('tg').innerHTML=top.map((x,i)=>{const l=x.l,s=l.simg?1:0;return `<article class="dc" data-k="${e(l.k)}">${pic(l,s)}<div>${swap(l,s)}<div class="cb">
-  <div class="hd"><span class="rk">${i+1}</span><h3>${e(l.name)}<small>Look ${l.n} · <a href="#l-${e(l.id)}">see it in the list</a></small></h3></div>${tl(l.k)}
-  ${l.store?.note?`<p class="st"><b>Keys and leash:</b> ${e(l.store.note)}</p>`:''}
-  <div class="ft">${totals(l)}${vbtn(l.k,'look '+l.n)}</div>
-  <details class="sl"${i===0?' open':''}><summary>Shopping list</summary>${buy(l)}</details></div></div></article>`}).join('')+(tie.length?`<p class="empty">Tied with third: look ${tie.join(', ')}.</p>`:'');
- /* pieces everyone who voted on them liked */
- const many=vs.length>1,seen=new Set(),pc=[];
- for(const [k,p] of Object.entries(P)){if(p.look||seen.has(k))continue;const t=tally(k);if(!t.u.length||t.d.length)continue;if(many&&t.u.length<2)continue;seen.add(k);pc.push({k,p,t})}
- pc.sort((a,b)=>b.t.u.length-a.t.u.length);
- $('ag').innerHTML=pc.length?`<h3>${many?'Pieces two or more of you like':'Pieces you like'}</h3><div class="pl">${pc.slice(0,24).map(({k,p,t})=>`<div class="pc">${p.pthumb!=null?sp('p',p.pthumb,40,40):sp('i',p.thumb,40,40)}<p><span class="r">${e(p.role)}${p.price?' · '+money(p.price):''}</span>${lnk(p.url,p.name)}<span class="tl" style="margin-top:3px">${chips(t)}</span></p></div>`).join('')}</div>`:'';
+ const r=D.looks.map(l=>({l,...count(l.k)})).filter(x=>x.u>x.d).sort((a,b)=>(b.u-b.d)-(a.u-a.d)||b.u-a.u||a.l.n-b.l.n).slice(0,3);
+ const sig=r.map(x=>x.l.k).join()+phones();if(sig===topSig)return;topSig=sig;
+ $('tg').innerHTML=r.length?r.map((x,i)=>{const l=x.l;return `<article class="dc" data-k="${e(l.k)}">${pic(l)}<div class="cb">
+  <div class="hd"><span class="no rk">${i+1}</span><h3>${e(l.name)}<small>Look ${l.n}</small></h3></div>
+  <div class="ft"><span class="tot">${money(total(l))} <small>all in</small></span>${vbtn(l.k,'look '+l.n)}</div>
+  <details class="sl"${i===0?' open':''}><summary>Shopping list</summary>${buy(l)}</details></div></article>`}).join(''):'<p class="empty">Vote below.</p>';
+ const need=phones()>1?2:1,seen=[];
+ for(const [k,p] of Object.entries(P)){if(p.look)continue;const c=count(k);if(c.u>=need&&!c.d)seen.push({p,u:c.u})}
+ seen.sort((a,b)=>b.u-a.u);
+ $('ag').innerHTML=seen.length?`<h3>Liked pieces</h3><div class="pl">${seen.slice(0,24).map(({p,u})=>`<div class="pc">${p.pthumb!=null?sp('p',p.pthumb,40,40):sp('i',p.thumb,40,40)}<p><span class="r">${e(p.role)}${p.price?' · '+money(p.price):''}</span>${lnk(p.url,p.name)}</p>${need>1?`<b>▲ ${u}</b>`:''}</div>`).join('')}</div>`:'';
 }
 const G={g:'all',price:false};
 function update(){
- /* the top section grows and shrinks as votes come in: keep whatever is on screen still when it sits above the view */
  const tp=$('top'),h0=tp.offsetHeight,above=tp.getBoundingClientRect().bottom<80;
  renderTop();
  const dh=tp.offsetHeight-h0;if(above&&dh)window.scrollBy({top:dh,behavior:'instant'});
- const myv=B[me]?.v||{};
- for(const b of document.querySelectorAll('.vt button')){const on=String(myv[b.dataset.k]||0)===b.dataset.v;if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',on)}
- for(const s of document.querySelectorAll('.tl[data-t]'))s.innerHTML=chips(tally(s.dataset.t));
+ const my=B[me].v,cache={};
+ for(const b of document.querySelectorAll('.vt button')){const k=b.dataset.k,c=cache[k]||(cache[k]=count(k)),up=b.dataset.v==='1';
+  b.setAttribute('aria-pressed',String(my[k]||0)===b.dataset.v);b.lastChild.textContent=(up?c.u:c.d)||''}
  const order=[...D.looks.map(l=>l.k),...[...D.cards].sort((a,b)=>G.price?(a.price??1e9)-(b.price??1e9):0).map(c=>c.k)];
  let nl=0,nc=0,np=0;
- for(const k of order){const n=el[k],v=myv[k]||0,lk=!!LK[k],down=v===-1;
+ for(const k of order){const n=el[k],v=my[k]||0,lk=!!LK[k],down=v===-1;
   const home=down?$('pg'):lk?$('lg'):$('cg');
   if(n.parentNode!==home||home.lastElementChild!==n)home.appendChild(n);
   n.classList.toggle('up',v===1);
   n.hidden=!lk&&!down&&G.g!=='all'&&n.dataset.g!==G.g;
   if(down)np++;else if(lk)nl++;else nc++}
- for(const b of $('idx').children){const v=myv[b.dataset.k]||0;b.hidden=v===-1;b.classList.toggle('up',v===1)}
- $('nL').textContent=nl;$('nC').textContent=nc;$('nP').textContent=np;
- $('pe').hidden=np>0;
- const liked=D.looks.filter(l=>myv[l.k]===1).length;$('lf-liked').textContent='Liked'+(liked?' '+liked:'');
- const nm=B[me]?.n||'',cnt=Object.keys(myv).length;
- $('whoL').innerHTML=nm?`Voting as <b>${e(nm)}</b>`:'';
- $('whoB').textContent=nm?'Switch person':'Choose your name';
- $('sbT').innerHTML=`${e(nm)}: ${cnt} vote${cnt===1?'':'s'}<span>${voters().length>1?'Sends everyone’s votes on this phone':'Text the link to the others'}</span>`;
- const on=cnt>0;$('sb').classList.toggle('on',on);document.body.classList.toggle('bar',on);
+ for(const b of $('idx').children){const v=my[b.dataset.k]||0;b.hidden=v===-1;b.classList.toggle('up',v===1)}
+ $('nL').textContent=nl;$('nC').textContent=nc;$('nP').textContent=np;$('pe').hidden=np>0;
+ const liked=D.looks.filter(l=>my[l.k]===1).length;$('lf-liked').textContent='Liked'+(liked?' '+liked:'');
+ $('send').hidden=!Object.keys(my).length;
 }
 let tTimer;
-function toast(t,label,fn){$('tt').textContent=t;$('tu').textContent=label||'';$('tu').onclick=fn?()=>{fn();hide()}:null;$('toast').classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(hide,fn?6000:4000)}
+function toast(t,label,fn){$('tt').textContent=t;$('tu').textContent=label||'';$('tu').onclick=fn?()=>{fn();hide()}:null;$('toast').classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(hide,fn?6000:3500)}
 const hide=()=>$('toast').classList.remove('on');
 function vote(k,v){
- if(!B[me]){ask(()=>vote(k,v));return}
- const b=B[me],cur=b.v[k]||0,nv=cur===v?0:v;
+ const b=B[me],nv=b.v[k]===v?0:v;
  if(nv)b.v[k]=nv;else delete b.v[k];b.t=Date.now();save();update();
  if(nv===-1&&el[k])toast(pname(k)+' moved to Passed','Undo',()=>vote(k,-1));
 }
-let pending=null;
-function ask(then){pending=then||null;const ks=Object.values(B).map(b=>b.n);
- $('whoK').innerHTML=ks.map(n=>`<button type="button" data-n="${e(n)}">${e(n)}</button>`).join('');
- $('whoN').value='';$('who').showModal();setTimeout(()=>$('whoN').focus(),50)}
-function pick(n){n=String(n||'').trim().replace(/\s+/g,' ').slice(0,24);if(!n)return false;const id=nk(n);if(!B[id])B[id]={n,t:Date.now(),v:{}};me=id;save();$('who').close();update();const f=pending;pending=null;if(f)f();return true}
-$('whoF').addEventListener('submit',ev=>{ev.preventDefault();if(!pick($('whoN').value))$('whoN').focus()});
-$('whoK').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)pick(b.dataset.n)});
-$('whoC').addEventListener('click',()=>{pending=null;$('who').close()});
-$('whoB').addEventListener('click',()=>ask());
 $('send').addEventListener('click',async()=>{
- const url=location.origin+location.pathname+'#v='+enc(),nm=B[me]?.n||'';
- if(navigator.share){try{await navigator.share({title:'Entry corner votes',text:`${nm}’s votes for the entry corner:`,url});return}catch(err){if(err&&err.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it into a text to the others.')}catch(_){window.prompt('Copy this link and text it to the others:',url)}
+ const url=link();
+ if(navigator.share){try{await navigator.share({title:'Entry corner votes',url});return}catch(err){if(err.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(_){window.prompt('Copy this link:',url)}
 });
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('.vt button');if(b){vote(b.dataset.k,Number(b.dataset.v));return}
- const s=ev.target.closest('[data-sw]');if(s){const box=s.closest('.lk,.dc'),img=box.querySelector('.ph img'),[i,f]=(s.dataset.sw==='1'?img.dataset.b:img.dataset.a).split('|');img.src=i;img.parentNode.dataset.full=f;for(const x of s.parentNode.children)x.setAttribute('aria-pressed',x===s);return}
  const p=ev.target.closest('.ph');if(p){$('dlgI').src=p.dataset.full;$('dlgI').alt=p.querySelector('img').alt;$('dlg').showModal();return}
  const i=ev.target.closest('#idx button');if(i){el[i.dataset.k].scrollIntoView({block:'start'});return}
 });
@@ -352,9 +270,8 @@ $('nav').addEventListener('click',ev=>{const a=ev.target.closest('a');if(a&&a.da
 const links=[...$('nav').querySelectorAll('a')];
 const spy=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===x.target.id)},{rootMargin:'-45% 0px -50% 0px'});
 for(const s of ['top','looks','consoles','passed'])spy.observe($(s));
-window.addEventListener('storage',ev=>{if(ev.key==='ec2-b'){B=LS.get('ec2-b',{});topSig=null;update()}});
 update();
-if(incoming.length){const t=`Added votes from ${incoming.join(', ')}.`;$('vn').textContent=t;toast(t);$('top').scrollIntoView()}
+if(added)toast('Votes added');
 }
 </script>
 </body></html>
